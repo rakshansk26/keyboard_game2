@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111a">
+  <title>Keys — Play Piano</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10111a;--panel:#191a25;--muted:#9698aa;--text:#f5f3ff;--purple:#a78bfa;--pink:#f0abfc;--line:#303142}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#30244d 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button{font:inherit;color:inherit}
+    .app{max-width:1500px;min-height:100vh;margin:auto;padding:30px clamp(16px,4vw,56px) 44px;display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:.04em;font-size:18px}.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#ec4899);box-shadow:0 7px 24px #a78bfa44}.brand-mark svg{width:21px}
+    .top-note{color:var(--muted);font-size:13px}
+    main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:44px 0 30px}
+    .intro{text-align:center;margin-bottom:40px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#c4b5fd;font-weight:700}.intro h1{font-size:clamp(34px,5vw,62px);line-height:1.06;letter-spacing:-.045em;margin:12px 0 12px}.intro p{color:var(--muted);margin:0;font-size:15px}
+    .studio{border:1px solid #ffffff12;background:linear-gradient(145deg,#ffffff08,#ffffff03);border-radius:24px;padding:clamp(16px,3vw,34px);box-shadow:0 28px 90px #0005;overflow:hidden}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.instrument{display:flex;gap:11px;align-items:center}.instrument-icon{width:42px;height:42px;background:#a78bfa19;border:1px solid #a78bfa30;border-radius:13px;display:grid;place-items:center;color:#c4b5fd}.instrument-icon svg{width:22px}.instrument strong{display:block;font-size:14px}.instrument small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .controls{display:flex;align-items:center;gap:10px}.control-btn{height:42px;border-radius:12px;border:1px solid #ffffff1a;background:#ffffff08;padding:0 15px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.18s}.control-btn:hover{background:#ffffff12;border-color:#ffffff30}.control-btn svg{width:16px}.record-btn{border-color:#fb718544;background:#fb718414}.record-btn.active{background:#ef4444;color:white;border-color:#f87171;box-shadow:0 0 24px #ef444444}.record-dot{width:8px;height:8px;border-radius:50%;background:#fb7185}.active .record-dot{background:white;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25}}
+    .rec-status{min-width:55px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+    .keyboard-wrap{position:relative;padding:0 0 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#575269 #201f2a;scrollbar-width:thin;touch-action:pan-x}.keyboard{display:flex;position:relative;height:clamp(210px,34vw,370px);min-width:920px;user-select:none;-webkit-user-select:none;touch-action:pan-x}.white-key{flex:1;position:relative;background:linear-gradient(180deg,#fff 0%,#f4f1f7 86%,#ded9e5 100%);border:1px solid #b9b5c2;border-radius:0 0 9px 9px;box-shadow:0 6px 0 #b6b1bf,0 10px 16px #0004;cursor:pointer;z-index:1;transition:transform .07s,background .07s;display:flex;align-items:flex-end;justify-content:center;padding-bottom:17px;color:#767281}.white-key:hover{background:linear-gradient(180deg,#fff,#eee9ff)}.white-key.pressed{transform:translateY(5px);box-shadow:0 1px 0 #aaa5b4,0 3px 8px #0004;background:linear-gradient(180deg,#ddd2ff,#f5f0ff)}.black-key{position:absolute;z-index:2;top:0;width:6%;height:62%;transform:translateX(-50%);background:linear-gradient(100deg,#262431,#09090f 45%,#24212f);border:1px solid #050508;border-radius:0 0 7px 7px;box-shadow:0 7px 0 #050508,0 11px 14px #0008;cursor:pointer;display:flex;justify-content:center;align-items:flex-end;padding-bottom:12px;color:#aaa6b5;font-size:11px;transition:transform .07s,background .07s}.black-key:hover{background:linear-gradient(100deg,#393546,#15131d 50%,#383347)}.black-key.pressed{transform:translate(-50%,5px);box-shadow:0 2px 0 #050508,0 4px 8px #0008;background:linear-gradient(100deg,#605779,#282332 50%,#56496e)}.key-label{font-size:11px;font-weight:600;opacity:.72}.black-key .key-label{font-size:10px;opacity:.7}
+    .keyboard-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;padding:9px 3px 0}.keyboard-caption span:last-child{color:#b7a9df}
+    .below{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;color:var(--muted);font-size:12px}.hint{display:flex;align-items:center;gap:8px}.kbd{border:1px solid #ffffff20;background:#ffffff09;border-radius:5px;padding:3px 6px;color:#d0ccdc;font-size:10px}
+    .history{margin-top:24px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history-head h2{font-size:14px;margin:0}.history-head span{font-size:11px;color:var(--muted)}.history-list{display:flex;gap:10px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin;scrollbar-color:#575269 transparent}.empty{border:1px dashed #ffffff22;border-radius:12px;padding:17px 16px;color:var(--muted);font-size:12px;width:100%;text-align:center}.session{min-width:220px;max-width:270px;flex:1;border:1px solid #ffffff14;background:#ffffff06;border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:11px}.play-session{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:#a78bfa20;color:#c4b5fd;display:grid;place-items:center;cursor:pointer}.play-session:hover{background:#a78bfa40}.play-session svg{width:14px}.session-info{min-width:0;flex:1}.session-info strong{font-size:12px;display:block}.session-info small{font-size:10px;color:var(--muted)}.delete-session{border:0;background:none;color:#858395;cursor:pointer;padding:5px}.delete-session:hover{color:#fb7185}.delete-session svg{width:15px;height:15px}
+    footer{text-align:center;color:#777789;font-size:11px;padding-top:20px}
+    @media(max-width:680px){.app{padding-top:18px}.top-note{display:none}.intro{margin-bottom:26px}.studio{padding:16px 12px;border-radius:18px}.toolbar{align-items:flex-start;flex-direction:column}.controls{width:100%}.rec-status{margin-left:auto}.keyboard{height:245px;min-width:900px}.below{align-items:flex-start;flex-direction:column}.history{margin-top:22px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16h16V4H4Z"/><path d="M8 4v9m4-9v9m4-9v9M8 13v7m4-7v7m4-7v7"/><path d="M8 4h4v9H8zm8 0h4v9h-4z" fill="currentColor"/></svg></span>KEYS</div>
+      <div class="top-note">Your little corner for making music</div>
+    </header>
+    <main>
+      <section class="intro"><div class="eyebrow">A piano, right here</div><h1>Make a little music.</h1><p>Tap a key, find a melody, and save the moment.</p></section>
+      <section class="studio" aria-label="Piano studio">
+        <div class="toolbar">
+          <div class="instrument"><div class="instrument-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19V5h18v14H3Z"/><path d="M7 5v8m5-8v8m5-8v8M7 13v6m5-6v6m5-6v6"/><path d="M7 5h5v8H7zm10 0h4v8h-4z" fill="currentColor" stroke="none"/></svg></div><div><strong>Grand piano</strong><small>Two octaves · C3 to B4</small></div></div>
+          <div class="controls">
+            <button class="control-btn record-btn" id="recordBtn" type="button"><span class="record-dot"></span><span id="recordLabel">Record</span></button>
+            <span class="rec-status" id="recordTime" aria-live="polite">00:00</span>
+            <button class="control-btn" id="clearBtn" type="button" title="Clear the current recording" aria-label="Clear current recording"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Clear</button>
+          </div>
+        </div>
+        <div class="keyboard-wrap" id="keyboardWrap" aria-label="Piano keyboard. Tap keys to play."><div class="keyboard" id="keyboard"></div></div>
+        <div class="keyboard-caption"><span>LOW NOTES</span><span>Scroll to explore · Use your keyboard too</span><span>HIGH NOTES</span></div>
+        <div class="below"><div class="hint"><span class="kbd">A W S E D F T G Y H U J K</span><span>Keyboard shortcuts play the first octave</span></div><span>Recordings stay saved on this device</span></div>
+        <section class="history" aria-label="Recording history"><div class="history-head"><h2>Recording history</h2><span id="historyCount">0 saved</span></div><div class="history-list" id="historyList"></div></section>
+      </section>
+    </main>
+    <footer>Made for the joy of playing</footer>
+  </div>
+  <script>
+    (()=>{
+      const keyboard=document.querySelector('#keyboard'),recordBtn=document.querySelector('#recordBtn'),recordLabel=document.querySelector('#recordLabel'),recordTime=document.querySelector('#recordTime'),historyList=document.querySelector('#historyList'),historyCount=document.querySelector('#historyCount');
+      const whiteNames=['C','D','E','F','G','A','B'],blackAfter=new Set([0,1,3,4,5]),keys=[];let whiteIndex=0;
+      for(let octave=3;octave<=4;octave++) for(let i=0;i<7;i++){
+        const name=whiteNames[i],midi=12*(octave+1)+[0,2,4,5,7,9,11][i],key=document.createElement('button');
+        key.type='button';key.className='white-key';key.dataset.midi=midi;key.setAttribute('aria-label',`${name}${octave}`);key.innerHTML=`<span class="key-label">${name}${octave}</span>`;keyboard.append(key);keys.push({midi,el:key,name:`${name}${octave}`,black:false});
+        if(blackAfter.has(i)){const black=document.createElement('button');const bm=midi+1,kn=document.createElement('span');black.type='button';black.className='black-key';black.dataset.midi=bm;black.setAttribute('aria-label',`${name} sharp ${octave}`);black.innerHTML=`<span class="key-label">${name}♯</span>`;black.style.left=`${((whiteIndex+1)/14)*100}%`;keyboard.append(black);keys.push({midi:bm,el:black,name:`${name}♯${octave}`,black:true})}
+        whiteIndex++;
+      }
+      let ctx,master,recording=false,started=0,timer=null,events=[],active=new Map();const STORAGE='keys-piano-recordings-v1';
+      const shortcuts=['a','w','s','e','d','f','t','g','y','h','u','j','k'];
+      function audio(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.68;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+      function startNote(midi,el){if(active.has(midi))return;const ac=audio(),osc=ac.createOscillator(),gain=ac.createGain(),now=ac.currentTime;osc.type='triangle';osc.frequency.value=440*Math.pow(2,(midi-69)/12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.42,now+.012);osc.connect(gain);gain.connect(master);osc.start(now);active.set(midi,{osc,gain,el});el.classList.add('pressed');if(recording)events.push({midi,t:Date.now()-started,d:0})}
+      function stopNote(midi){const note=active.get(midi);if(!note)return;const now=ctx.currentTime;note.gain.gain.cancelScheduledValues(now);note.gain.gain.setTargetAtTime(.0001,now,.07);note.osc.stop(now+.3);note.el.classList.remove('pressed');active.delete(midi);if(recording){for(let i=events.length-1;i>=0;i--)if(events[i].midi===midi&&events[i].d===0){events[i].d=Math.max(100,Date.now()-started-events[i].t);break}}}
+      keys.forEach(k=>{k.el.addEventListener('pointerdown',e=>{e.preventDefault();k.el.setPointerCapture(e.pointerId);startNote(k.midi,k.el)});k.el.addEventListener('pointerup',()=>stopNote(k.midi));k.el.addEventListener('pointercancel',()=>stopNote(k.midi));k.el.addEventListener('lostpointercapture',()=>stopNote(k.midi))});
+      document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const i=shortcuts.indexOf(e.key.toLowerCase());if(i<0)return;const k=keys.find(x=>!x.black&&x.midi===keys.filter(x=>!x.black)[i]?.midi);if(k)startNote(k.midi,k.el)});
+      document.addEventListener('keyup',e=>{const i=shortcuts.indexOf(e.key.toLowerCase());if(i>=0){const k=keys.filter(x=>!x.black)[i];if(k)stopNote(k.midi)}});window.addEventListener('blur',()=>[...active.keys()].forEach(stopNote));
+      function time(ms){const s=Math.floor(ms/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+      function read(){try{return JSON.parse(localStorage.getItem(STORAGE)||'[]')}catch{return []}}function write(items){try{localStorage.setItem(STORAGE,JSON.stringify(items))}catch{}}
+      function render(){const items=read();historyCount.textContent=`${items.length} saved`;historyList.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Your recordings will show up here. Start playing and press Record to capture a tune.';historyList.append(empty);return}items.forEach(item=>{const card=document.createElement('article');card.className='session';const play=document.createElement('button');play.className='play-session';play.type='button';play.setAttribute('aria-label','Play recording');play.innerHTML='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 5.8a1.3 1.3 0 0 1 0 2.2l-9 5.8c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg>';play.onclick=()=>playRecording(item.events);const info=document.createElement('div');info.className='session-info';const title=document.createElement('strong');title.textContent=item.name;const meta=document.createElement('small');meta.textContent=`${new Date(item.date).toLocaleDateString()} · ${time(item.duration)} · ${item.events.length} notes`;info.append(title,meta);const del=document.createElement('button');del.className='delete-session';del.type='button';del.setAttribute('aria-label','Delete recording');del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h12l1-13M9 7V4h6v3"/></svg>';del.onclick=()=>{write(read().filter(x=>x.id!==item.id));render()};card.append(play,info,del);historyList.append(card)})}
+      function playRecording(sequence){sequence.forEach(ev=>{const k=keys.find(x=>x.midi===ev.midi);if(!k)return;setTimeout(()=>{startNote(ev.midi,k.el);setTimeout(()=>stopNote(ev.midi),Math.max(100,ev.d||220))},ev.t)})}
+      recordBtn.addEventListener('click',()=>{if(!recording){recording=true;events=[];started=Date.now();recordBtn.classList.add('active');recordLabel.textContent='Stop & save';timer=setInterval(()=>recordTime.textContent=time(Date.now()-started),250)}else{const duration=Date.now()-started;[...active.keys()].forEach(stopNote);recording=false;clearInterval(timer);recordBtn.classList.remove('active');recordLabel.textContent='Record';recordTime.textContent='00:00';if(events.length){const items=read();items.unshift({id:Date.now(),name:`Take ${items.length+1}`,date:new Date().toISOString(),duration,events});write(items.slice(0,30));render()}}});
+      document.querySelector('#clearBtn').addEventListener('click',()=>{if(recording){recording=false;clearInterval(timer);recordBtn.classList.remove('active');recordLabel.textContent='Record';recordTime.textContent='00:00'}events=[];[...active.keys()].forEach(stopNote)});
+      render();
+    })();
+  </script>
+</body>
+</html>
